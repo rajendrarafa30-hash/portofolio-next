@@ -1,4 +1,3 @@
-
 import Hero from "@/components/Hero";
 import FilterKeahlian from "@/components/FilterKeahlian";
 import Kartu from "@/components/Kartu";
@@ -30,7 +29,7 @@ export default function Home() {
       />
 
       <div className="mt-10 grid gap-6">
-        <Kartu judul="Keahlian">
+        <Kartu>
           <FilterKeahlian skills={skills} />
         </Kartu>
 

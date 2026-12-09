@@ -20,11 +20,11 @@ const rencana = [
 ];
 
 const jadwal = [
-  { hari: "Senin", kegiatan: "Belajar HTML dan CSS" },
-  { hari: "Selasa", kegiatan: "Belajar JavaScript" },
-  { hari: "Rabu", kegiatan: "Latihan membuat website" },
-  { hari: "Kamis", kegiatan: "Belajar Git dan GitHub" },
-  { hari: "Jumat", kegiatan: "Belajar Next.js" },
+  { hari: "Senin", waktu: "08.00–16.00", kegiatan: "Belajar HTML dan CSS" },
+  { hari: "Selasa", waktu: "08.00–16.00", kegiatan: "Belajar JavaScript" },
+  { hari: "Rabu", waktu: "08.00–16.00", kegiatan: "Latihan membuat website" },
+  { hari: "Kamis", waktu: "08.00–16.00", kegiatan: "Belajar Git dan GitHub" },
+  { hari: "Jumat", waktu: "08.00–16.00", kegiatan: "Belajar Next.js" },
 ];
 
 export default function Tentang() {
@@ -71,6 +71,7 @@ export default function Tentang() {
               <thead className="bg-black text-white dark:bg-white dark:text-black">
                 <tr>
                   <th className="p-3">Hari</th>
+                  <th className="p-3">Waktu</th>
                   <th className="p-3">Kegiatan</th>
                 </tr>
               </thead>
@@ -81,6 +82,7 @@ export default function Tentang() {
                     className="border-b border-gray-200 dark:border-gray-700"
                   >
                     <td className="p-3">{item.hari}</td>
+                    <td className="p-3">{item.waktu}</td>
                     <td className="p-3">{item.kegiatan}</td>
                   </tr>
                 ))}
