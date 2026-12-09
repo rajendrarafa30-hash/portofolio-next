@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import FilterKeahlian from "@/components/FilterKeahlian";
@@ -13,15 +12,12 @@ export const metadata = {
     "Portofolio Rajendra Rafa Fatahillah, siswa SMK calon Junior Web Developer.",
 };
 
-const skills = [
-  { nama: "HTML", level: "Menengah" },
-  { nama: "CSS", level: "Menengah" },
-  { nama: "Git dan GitHub", level: "Dasar" },
-  { nama: "Desain poster dengan Canva", level: "Mahir" },
-  { nama: "JavaScript", level: "Dasar" },
-];
-
 export default async function Home() {
+  const { data: skills } = await supabase
+    .from("skills")
+    .select("*")
+    .order("id");
+
   const { data: proyekTerbaru } = await supabase
     .from("projects")
     .select("*")
@@ -36,8 +32,8 @@ export default async function Home() {
       />
 
       <div className="mt-10 grid gap-6">
-        <Kartu>
-          <FilterKeahlian skills={skills} />
+        <Kartu judul="Keahlian">
+          <FilterKeahlian skills={skills || []} />
         </Kartu>
 
         <section>

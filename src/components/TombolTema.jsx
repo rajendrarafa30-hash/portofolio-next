@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { Button } from "@/components/ui/button";
 
 function berlangganan(callback) {
   window.addEventListener("tema-berubah", callback);
@@ -42,12 +43,12 @@ export default function TombolTema() {
   }
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="outline"
       onClick={ubahTema}
-      className="rounded-lg border border-gray-300 px-3 py-2 font-semibold text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+      className="border-white bg-transparent text-white hover:bg-aksen hover:text-white"
     >
       {gelap ? "Mode Terang" : "Mode Gelap"}
-    </button>
+    </Button>
   );
 }
