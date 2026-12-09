@@ -1,12 +1,24 @@
 
-import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { proyek } from "@/data/proyek";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { supabase } from "@/lib/supabase";
+
+async function ambilProyek(slug) {
+  const { data } = await supabase
+    .from("projects")
+    .select("*")
+    .eq("slug", slug)
+    .single();
+
+  return data;
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const item = proyek.find((p) => p.slug === slug);
+  const item = await ambilProyek(slug);
 
   if (!item) {
     return { title: "Proyek tidak ditemukan" };
@@ -20,7 +32,7 @@ export async function generateMetadata({ params }) {
 
 export default async function DetailProyek({ params }) {
   const { slug } = await params;
-  const item = proyek.find((p) => p.slug === slug);
+  const item = await ambilProyek(slug);
 
   if (!item) {
     notFound();
@@ -39,12 +51,15 @@ export default async function DetailProyek({ params }) {
         {item.judul}
       </h1>
 
-      <p className="mt-2 text-gray-600 dark:text-gray-300">
-        {item.kategori} &middot; Dibuat di {item.minggu}
-      </p>
+      <div className="mt-3 flex items-center gap-3">
+        <Badge>{item.kategori}</Badge>
+        <span className="text-gray-600 dark:text-gray-300">
+          Dibuat di {item.minggu}
+        </span>
+      </div>
 
       <Image
-        src={item.gambar}
+        src={item.gambar_url}
         alt={`Tangkapan layar ${item.judul}`}
         width={640}
         height={420}
@@ -56,7 +71,9 @@ export default async function DetailProyek({ params }) {
         {item.deskripsi}
       </p>
 
-      <h2 className="mt-8 text-2xl font-bold text-black dark:text-white">
+      <Separator className="my-8" />
+
+      <h2 className="text-2xl font-bold text-black dark:text-white">
         Yang Saya Pelajari
       </h2>
 

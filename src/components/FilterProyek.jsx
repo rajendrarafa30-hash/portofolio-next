@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import ProyekCard from "@/components/ProyekCard";
+import { Button } from "@/components/ui/button";
 
 const kategori = ["Semua", "HTML", "CSS", "JavaScript"];
 
@@ -27,18 +28,13 @@ export default function FilterProyek({ proyek }) {
     <div className="mt-8">
       <div className="flex flex-wrap gap-3">
         {kategori.map((item) => (
-          <button
+          <Button
             key={item}
-            type="button"
+            variant={pilihan === item ? "default" : "outline"}
             onClick={() => setPilihan(item)}
-            className={
-              pilihan === item
-                ? "rounded-full bg-black px-5 py-2 font-semibold text-white dark:bg-white dark:text-black"
-                : "rounded-full border border-gray-400 bg-white px-5 py-2 font-semibold text-gray-800 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
-            }
           >
             {item}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -60,13 +56,13 @@ export default function FilterProyek({ proyek }) {
         />
 
         {kata !== "" && (
-          <button
-            type="button"
+          <Button
+            variant="link"
             onClick={() => setKata("")}
-            className="mt-2 font-semibold text-gray-800 hover:underline dark:text-white"
+            className="mt-2 px-0 text-aksen"
           >
             Hapus pencarian
-          </button>
+          </Button>
         )}
       </div>
 

@@ -1,34 +1,53 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+function berlangganan(callback) {
+  window.addEventListener("tema-berubah", callback);
+
+  return () => {
+    window.removeEventListener("tema-berubah", callback);
+  };
+}
+
+function ambilTema() {
+  return localStorage.getItem("tema") === "gelap";
+}
+
+function ambilTemaServer() {
+  return false;
+}
 
 export default function TombolTema() {
-  const [gelap, setGelap] = useState(false);
+  const gelap = useSyncExternalStore(
+    berlangganan,
+    ambilTema,
+    ambilTemaServer
+  );
 
   useEffect(() => {
-    const tema = localStorage.getItem("tema");
-    if (tema === "gelap") {
-      setGelap(true);
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
+    document.documentElement.classList.toggle("dark", gelap);
+  }, [gelap]);
 
   function ubahTema() {
     const temaBaru = !gelap;
-    setGelap(temaBaru);
 
-    document.documentElement.classList.toggle("dark", temaBaru);
-    localStorage.setItem("tema", temaBaru ? "gelap" : "terang");
+    localStorage.setItem(
+      "tema",
+      temaBaru ? "gelap" : "terang"
+    );
+
+    window.dispatchEvent(new Event("tema-berubah"));
   }
 
   return (
     <button
-  type="button"
-  onClick={ubahTema}
-  className="rounded-lg border border-gray-300 px-3 py-2 font-semibold text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white"
->
-      {gelap ? " Mode Terang" : " Mode Gelap"}
+      type="button"
+      onClick={ubahTema}
+      className="rounded-lg border border-gray-300 px-3 py-2 font-semibold text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white"
+    >
+      {gelap ? "Mode Terang" : "Mode Gelap"}
     </button>
   );
 }

@@ -1,8 +1,11 @@
+
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import FilterKeahlian from "@/components/FilterKeahlian";
 import Kartu from "@/components/Kartu";
 import ProyekCard from "@/components/ProyekCard";
-import { proyek } from "@/data/proyek";
+import { supabase } from "@/lib/supabase";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata = {
   title: "Beranda",
@@ -18,9 +21,13 @@ const skills = [
   { nama: "JavaScript", level: "Dasar" },
 ];
 
-const proyekTerbaru = [...proyek].slice(-3).reverse();
+export default async function Home() {
+  const { data: proyekTerbaru } = await supabase
+    .from("projects")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(3);
 
-export default function Home() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-10">
       <Hero
@@ -37,11 +44,23 @@ export default function Home() {
           <h2 className="mb-4 text-2xl font-bold text-utama">
             Proyek Terbaru
           </h2>
+
           <div className="grid gap-6 md:grid-cols-3">
-            {proyekTerbaru.map((item) => (
-              <ProyekCard key={item.slug} proyek={item} />
-            ))}
+            {proyekTerbaru &&
+              proyekTerbaru.map((item) => (
+                <ProyekCard key={item.slug} proyek={item} />
+              ))}
           </div>
+
+          <Link
+            href="/proyek"
+            className={buttonVariants({
+              size: "lg",
+              className: "mt-6",
+            })}
+          >
+            Lihat semua proyek
+          </Link>
         </section>
       </div>
     </main>
