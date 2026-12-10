@@ -9,14 +9,13 @@ import {
 
 export const metadata = {
   title: "Kontak",
-  description:
-    "Hubungi Rajendra Rafa Fatahillah melalui form kontak, email, atau GitHub.",
+  description: "Hubungi saya melalui formulir kontak.",
 };
 
 export default function Kontak() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10">
-      <Card>
+      <Card className="border border-gray-200 bg-white text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
         <CardHeader>
           <CardTitle className="text-3xl font-bold text-black dark:text-white md:text-4xl">
             Hubungi Saya

@@ -44,11 +44,13 @@ export default function TombolTema() {
 
   return (
     <Button
+      type="button"
       variant="outline"
       onClick={ubahTema}
-      className="border-white bg-transparent text-white hover:bg-aksen hover:text-white"
+      className="border-gray-300 bg-transparent px-3 py-2 font-semibold text-black dark:border-gray-600 dark:bg-gray-800 dark:text-white"
     >
       {gelap ? "Mode Terang" : "Mode Gelap"}
     </Button>
   );
 }
+

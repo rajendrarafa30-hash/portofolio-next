@@ -121,7 +121,11 @@ export default function FormKontak() {
         )}
       </div>
 
-      <Button type="submit" size="lg">
+      <Button
+        type="submit"
+        size="lg"
+        className="border border-black bg-black px-6 py-3 font-semibold text-white hover:bg-gray-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-gray-200"
+      >
         Kirim Pesan
       </Button>
 
