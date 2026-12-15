@@ -65,11 +65,11 @@ export const proyek = [
     ],
   },
   {
-    slug: "soal-logika",
-    judul: "Lima Soal Logika",
-    kategori: "JavaScript",
-    minggu: "Minggu 06",
-    gambar: "/proyek/proyek-logika.png",
+   slug: "soal-logika",
+judul: "Lima Soal Logika",
+kategori: "JavaScript",
+minggu: "Minggu 06",
+gambar: "/proyek/proyek-logika.png",
     deskripsi: "Lima fungsi logika yang masing-masing diuji 3 masukan.",
     fitur: [
       "Ganjil-genap, konversi suhu, dan nilai terbesar",
